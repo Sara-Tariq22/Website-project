@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentOS | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="logo">🎓 StudentOS</div>
+        </div>
+        <nav>
+            <button class="nav-btn active" onclick="showSection('tasks', this)">📂 Assignments</button>
+            <button class="nav-btn" onclick="showSection('gpa', this)">📊 Average Calc</button>
+            <button class="nav-btn" onclick="showSection('notes', this)">📝 Notes</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="tasks" class="fade-in">
+            <div class="section-header">
+                <h2>Assignment Tracker</h2>
+                <p>Keep track of your pending university tasks.</p>
+            </div>
+            <div class="card">
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="e.g. Coding Assignment">
+                    <button class="primary-btn" onclick="addTask()">Add Task</button>
+                </div>
+                <ul id="taskList"></ul>
+            </div>
+        </section>
+
+        <section id="gpa" style="display:none;" class="fade-in">
+            <div class="section-header">
+                <h2>Grade Average Calculator</h2>
+                <p>Enter your marks (0-100) and credits for a weighted average.</p>
+            </div>
+            <div class="card">
+                <div id="gpa-rows">
+                    <div class="gpa-row">
+                        <input type="text" placeholder="Subject Name">
+                        <input type="number" class="grade-input" placeholder="Grade (0-100)" oninput="calculateGPA()">
+                        <input type="number" class="credits" placeholder="Credits" oninput="calculateGPA()">
+                    </div>
+                </div>
+                <button class="secondary-btn" onclick="addGPARow()">+ Add Subject</button>
+                
+                <div class="gpa-footer">
+                    <div class="gpa-result">Weighted Average: <span id="gpaScore">0.0</span>%</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="notes" style="display:none;" class="fade-in">
+            <div class="section-header">
+                <h2>Quick Notes</h2>
+                <p>Temporary scratchpad. </p>
+            </div>
+            <div class="card">
+                <textarea id="noteArea" placeholder="Start typing your notes here..."></textarea>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="copyright">Student Dashboard Project   || by Sara Tariq</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
